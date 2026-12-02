@@ -12,6 +12,7 @@ created: 2025-04-01
 
 ### 2026
 
+- [[inescapable system|白天不懂夜的黑色星期五]]
 - [[time is a thief|时间是贼]]
 - [[the odyssey|奥德赛]]
 - [[refresh|刷新]]
