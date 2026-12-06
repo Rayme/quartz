@@ -1,14 +1,15 @@
 ---
 created: 2025-04-01
 title: 时间线
-date: 2026-12-02
+date: 2026-12-07
 ---
 ## 最近更新
 
 ### 2026
 
+- 12-07 [[40 questions 2026|40 questions to ask yourself every year]]，[[ai|主观 AI 编年史]]
 - 12-02 [[inescapable system|白天不懂夜的黑色星期五]]
-- 11-21 [[ai|主观 AI 编年史]]，[[gossip on movies|影视剧碎碎念]]
+- 11-21 [[gossip on movies|影视剧碎碎念]]
 - 11-16 [[now]]
 - 10-28 [[ai|主观 AI 编年史]]
 - 10-27 [[being proactive|Being Proactive]]
