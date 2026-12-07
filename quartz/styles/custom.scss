@@ -121,7 +121,6 @@ h2.page-title::after {
 footer::before {
   content: "";
   display: block;
-  width: min(100%, 385px);
   height: 44px;
   margin: 0 0 1.2rem 0;
 
@@ -138,4 +137,9 @@ footer::before {
   mask-repeat: no-repeat;
   mask-position: left center;
   mask-size: contain;
+}
+
+/* Callout 标题：图标、文字、折叠箭头垂直居中 */
+.callout-title {
+  align-items: center;
 }
