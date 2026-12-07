@@ -98,7 +98,7 @@ plugins:
       enableRSS: true
       includeEmptyFiles: false
       rssLimit: 50
-      rssFullHTML: true
+      rssFullHtml: true
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/cname"
