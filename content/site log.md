@@ -1,12 +1,13 @@
 ---
 created: 2025-04-01
 title: 时间线
-date: 2026-12-07
+date: 2026-12-09
 ---
 ## 最近更新
 
 ### 2026
 
+- 12-09 [[the terminal list season 2|《终极名单》第二季]]
 - 12-07 [[40 questions 2026|40 questions to ask yourself every year]]，[[ai|主观 AI 编年史]]
 - 12-02 [[inescapable system|白天不懂夜的黑色星期五]]
 - 11-21 [[gossip on movies|影视剧碎碎念]]
@@ -80,6 +81,8 @@ date: 2026-12-07
 
 ## 站点更新日志
 
+- 2026-12-09 更新全站 CSS 样式
+	- *我是真很喜欢微调全站样式啊... x2*
 - 2026-10-22 微调部分 CSS 样式
 - 2026-10-01 更新全站 CSS 样式 *国庆节快乐！*
 - 2026-09-09 首页添加 not by AI 标签

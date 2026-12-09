@@ -1,7 +1,7 @@
 ---
 title: AI
 created: 2022-12-05
-date: 2026-12-06
+date: 2026-12-09
 description: 以下是一份个人角度的主观 AI 编年史，记录了我从初识 ChatGPT（2022年12月5日）到 DeepSeek 横空出世的过程，以及期间与 AI 行业相关的种种事件。顺序观看，能看到历史的车轮正在滚滚向前。
 ---
 *2025-06-05 以下是一份个人角度的主观 AI 编年史，记录了我从初识 ChatGPT（2022年12月5日）到 DeepSeek 横空出世的过程，以及期间与 AI 行业相关的种种事件。顺序观看，能看到历史的车轮正在滚滚向前。*
@@ -13,6 +13,7 @@ description: 以下是一份个人角度的主观 AI 编年史，记录了我从
 ---
 ## 2H26
 
+- 2026-12-09 今天 [Steph Ango](https://stephango.com/) 在 X 上发了一篇 [Interoperable Context](https://interoperable.md/)，从内容到样式全面针对 OpenAI、Notion、Microsoft 和 NVIDIA 联合发布 [Interoperable Context](https://interoperable-context.org/letter)，看得颇为爽快。加之 [Notion 近期对免费用户和付费用户的 Blocks 数量和文件容量等大幅限制](https://www.landian.news/archives/128957.html)（免费用户的存储空间高达 512MB），我好奇到底还有谁在用 Notion。
 - 2026-12-06 MiniMax 在12月3日发布了最新旗舰模型 [MiniMax M4](https://www.minimax.cn/blog/m4)，从发布后三天的用户反馈来看，这一次 M4 有助于 MiniMax 大模型一扫过去路边一条的评价，甚至在智能、价格和速度上做到了国产 SOTA，在一些环节（尤其是审美）可以跟国外一流大语言模型掰掰手腕了。我注意到 Command Code GOAT 已经上线了 M4，立马用之，结果一个任务拉起了五个子智能体，几个小时就把我月额度烧完，吓得我赶紧升级一波 Command Code Pro 订阅。接下来就是观察这个模型的真实产出。
 - 2026-11-21 快一个月未更新本页面，人工智能行业的大事件仍然非常密集。最近的是11月20日，[黎曼猜想疑似被证明](https://www.ithome.com/1/030/278.htm)，来自 Anthropic 的数学家 Levent Alpöge 与 Claude 的合作，咱也看不懂。往前一天11月19日，Anthropic 在纳斯达克敲钟上市，往前两天11月17日 OpenAI 发布 GPT-6.2 系列。这类头部大模型的更新如此密集，但是看起来似乎没有与前一代有根本性变化，后续我应该不会经常记录了。最关键的版本号变化总是更加印象深刻值得记录。
 	- 根据这个原则，最值得记录的大模型版本是 Google 终于发布了配得上他们名号的 Gemini 4 系列，这个系列包含四个名字：[Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)，[Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)，[Argon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/) 和 [Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)，类比 OpenAI 的 Astra/Sol/Luna，或者 Anthropic 的 Fable/Opus/Sonnet/Haiku。谷歌这四个模型名字都取自元素周期表，怪有恶趣味的。并且从社区反馈来看，这个系列的模型都追上甚至超过了其他家的旗舰模型。我还未得以试用。

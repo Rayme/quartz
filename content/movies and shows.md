@@ -8,12 +8,11 @@ created: 2025-04-01
 
 让我印象深刻的影视剧，我会忍不住记下来。有些看过没多久就忘了，有些看过多年以后还会记得，在看到这个作品的名字，会马上回想起内容，甚至想起在观看这部作品时所处的环境和状态。
 
-2026-09-06 以前许多观后感都有标注“以下内容涉及剧透”，对于时隔多年的电影，是否有必要去掉这个提示？
-
 【📽️】标识意为在电影院观看。关于[[gossip on movies|电影行业的碎碎念]]。[深圳 IMAX 银幕指南](https://imax.jefftay.com/)
 
 ## 2026
 
+- 2026-11-28 [[the terminal list season 2|《终极名单》第二季]]
 - 2026-10-25 [[cold eyes|绝密跟踪]]
 - 2026-10-03 [[runner|护肝人]]
 - 2026-10-02 [[neagley season 1|《侠女内莉》第一季]]
@@ -37,7 +36,7 @@ created: 2025-04-01
 - 2026-07-11 [[detective chen series#逃学神探|逃学神探]]
 - 2026-07-10 [[detective chen series#卧底神探|卧底神探]]
 - 2026-07-10 [[wings of dread|万米危机]]
-- 2026-06-28 [[the night agent season 3|暗夜情报员第三季]]
+- 2026-06-28 [[the night agent season 3|《暗夜情报员》第三季]]
 - 2026-06-19 [[blades of the guardians|镖人：风起大漠]]
 - 2026-06-13 [[the furious|火遮眼]] 📽️
 - 2026-05-22 [[the boys|黑袍纠察队]]
@@ -90,7 +89,6 @@ created: 2025-04-01
 
 - 2024-12-23 [[yellowstone|黄石]]
 - 2024-12-19 [[two movies and three shows 2024#破·地狱|破·地狱]] 📽️
-	- 2025-04-05，去电影院再看了一遍《破·地狱：感恩特别版》，时间延长到140分钟，增加了一些剧情完善人物。
 - 2024-12-14 [[two movies and three shows 2024#误判|误判]] 📽️
 - 2024-11-26 [[two movies and three shows 2024#英雄联盟：双城之战第二季|《双城之战》第二季]]
 - 2024-11-14 [[two movies and three shows 2024#企鹅人|企鹅人]]
