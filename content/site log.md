@@ -7,7 +7,7 @@ date: 2026-12-09
 
 ### 2026
 
-- 12-09 [[the terminal list season 2|《终极名单》第二季]]
+- 12-09 [[the terminal list season 2|《终极名单》第二季]]，[[now]]
 - 12-07 [[40 questions 2026|40 questions to ask yourself every year]]，[[ai|主观 AI 编年史]]
 - 12-02 [[inescapable system|白天不懂夜的黑色星期五]]
 - 11-21 [[gossip on movies|影视剧碎碎念]]
