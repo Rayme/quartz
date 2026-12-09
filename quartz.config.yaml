@@ -22,15 +22,15 @@ configuration:
       code: Consolas
     colors:
       lightMode:
-        light: "#f7f5ef"
-        lightgray: "#dce3e5"
-        gray: "#5f6d75"
-        darkgray: "#192b36"
-        dark: "#192b36"
-        secondary: "#345b70"
-        tertiary: "#27495b"
-        highlight: "rgba(52,91,112,0.08)"
-        textHighlight: "rgba(52,91,112,0.18)"
+        light: "#ffffff"
+        lightgray: "#e5e7eb"
+        gray: "#71757c"
+        darkgray: "#2b2d30"
+        dark: "#202226"
+        secondary: "#234e80"
+        tertiary: "#163657"
+        highlight: "rgba(35,78,128,0.07)"
+        textHighlight: "rgba(35,78,128,0.16)"
       darkMode:
         light: "#242220"
         lightgray: "#393639"

@@ -8,12 +8,13 @@
 }
 
 body {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.9;
   -webkit-font-smoothing: antialiased;
 }
 
-.center article p {
+.center article p,
+.center article li {
   line-height: 1.9;
 }
 
@@ -30,13 +31,8 @@ a.internal {
   color: var(--dark);
 }
 
-a:hover,
 a.internal:hover {
   color: var(--tertiary);
-}
-
-.center article li {
-  line-height: 1.9;
 }
 
 .page-listing .meta {
@@ -46,13 +42,11 @@ a.internal:hover {
   font-variant-numeric: tabular-nums;
 }
 
-@media screen and (max-width: 800px) {
+@media all and ($mobile) {
   h2.page-title {
     font-size: 1.2rem;
   }
-}
 
-@media all and ($mobile) {
   .explorer.collapsed > .explorer-content {
     display: none;
   }
