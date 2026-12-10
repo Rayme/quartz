@@ -160,3 +160,14 @@ footer::before {
 .content-meta time + span {
   margin-inline-start: 0.8em;
 }
+
+/* Footer 字号与字重 */
+footer {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer a {
+  font-size: inherit;
+  font-weight: 400;
+}
