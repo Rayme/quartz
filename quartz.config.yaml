@@ -118,6 +118,9 @@ plugins:
       folderClickBehavior: collapse
       folderDefaultState: collapsed
       useSavedState: true
+      sort:
+        - folder
+        - { by: title, direction: desc }
     layout:
       position: left
       priority: 50
@@ -141,6 +144,8 @@ plugins:
       priority: 10
   - source: "@quartz-community/content-meta"
     enabled: true
+    options:
+      showComma: false
     layout:
       position: beforeBody
       priority: 20

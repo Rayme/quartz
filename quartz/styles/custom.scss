@@ -13,6 +13,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.center article a {
+  font-weight: inherit;
+}
+
+.center article p {
+  margin-block: 0.8em;
+}
+
 .center article p,
 .center article li {
   line-height: 1.9;
@@ -29,10 +37,12 @@ a.internal {
 
 a.internal {
   color: var(--dark);
+  text-decoration-color: color-mix(in srgb, var(--secondary) 70%, transparent);
 }
 
 a.internal:hover {
   color: var(--tertiary);
+  text-decoration-color: var(--tertiary);
 }
 
 .page-listing .meta {
@@ -73,7 +83,8 @@ a.internal:hover {
 .explorer-content ul li > a,
 .folder-container div > a,
 .folder-container div > button span {
-  font-size: 0.88rem;
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1.45rem;
 }
 
@@ -136,4 +147,16 @@ footer::before {
 /* Callout 标题：图标、文字、折叠箭头垂直居中 */
 .callout-title {
   align-items: center;
+}
+
+/* 文章日期与阅读时间 */
+.content-meta {
+  font-size: 14px;
+  color: var(--gray);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.content-meta time + span {
+  margin-inline-start: 0.8em;
 }
