@@ -62,61 +62,65 @@ function stopLoading() {
   }
 }
 
-function scrollToTopImmediately() {
-  const html = document.documentElement
-  const previousScrollBehavior = html.style.scrollBehavior
-  html.style.scrollBehavior = "auto"
-  window.scrollTo({ top: 0, left: 0 })
-  html.style.scrollBehavior = previousScrollBehavior
-}
+// Scroll positions are restored by the router, not the browser (#2674). The browser
+// saves an entry's position when `pushState` runs and restores it on Back while the
+// *other* page's content is still shown, before the router swaps the page in, so
+// positions came out wrong. Each entry keeps its own `scrollY` in `history.state`.
+history.scrollRestoration = "manual"
+let renderedPath = window.location.pathname
+let saveTimer: ReturnType<typeof setTimeout> | undefined
 
-function shouldAnimatePageTransition() {
-  return window.matchMedia(
-    "(max-width: 800px) and (prefers-reduced-motion: no-preference)",
-  ).matches
-}
+// Each entry the router creates gets a key, so a position that was still waiting to be saved
+// when Back or Forward left its entry (history.state is the new entry's by then) is kept here
+// and written to the entry when it is shown again.
+type EntryState = { key?: string; scrollY?: unknown } | null
+const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
+const unsavedScroll = new Map<string, number>()
+let shownKey: string | undefined
 
-function beginPageTransition() {
-  const root = document.documentElement
-  if (!shouldAnimatePageTransition()) return Promise.resolve()
-
-  root.classList.remove("quartz-page-entering")
-  root.classList.add("quartz-page-leaving")
-
-  return new Promise<void>((resolve) => {
-    window.setTimeout(resolve, 200)
-  })
-}
-
-function finishPageTransition() {
-  const root = document.documentElement
-  root.classList.remove("quartz-page-leaving")
-
-  if (!shouldAnimatePageTransition()) return
-
-  root.classList.add("quartz-page-entering")
-  // Force the initial entering state to apply before transitioning to rest.
-  document.body.getBoundingClientRect()
-  requestAnimationFrame(() => {
-    root.classList.remove("quartz-page-entering")
-  })
-}
-
-function swapPage(html: Document, url: URL, isBack: boolean) {
-  document.querySelector(".navigation-progress")?.remove()
-  micromorph(document.body, html.body)
-
-  // scroll into place and add history
-  if (!isBack) {
-    if (url.hash) {
-      const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
-      el?.scrollIntoView()
-    } else {
-      scrollToTopImmediately()
-    }
+function entryKey(): string {
+  let key = (history.state as EntryState)?.key
+  if (typeof key !== "string") {
+    key = newKey()
+    history.replaceState({ ...(history.state ?? {}), key }, "")
   }
+  return key
+}
 
-  finishPageTransition()
+function pushEntry(url: URL) {
+  history.pushState({ key: newKey() }, "", url)
+  shownKey = entryKey()
+}
+
+function saveScroll() {
+  clearTimeout(saveTimer)
+  saveTimer = undefined
+  history.replaceState({ ...(history.state ?? {}), scrollY: window.scrollY }, "")
+}
+
+function savedScroll(): number | undefined {
+  const key = entryKey()
+  const unsaved = unsavedScroll.get(key)
+  if (unsaved !== undefined) {
+    unsavedScroll.delete(key)
+    history.replaceState({ ...(history.state ?? {}), scrollY: unsaved }, "")
+    return unsaved
+  }
+  const y = (history.state as EntryState)?.scrollY
+  return typeof y === "number" ? y : undefined
+}
+
+/** Scrolls to where the current entry was left, else to its `#heading`, else to the top. */
+function restoreScroll() {
+  const y = savedScroll()
+  if (y !== undefined) {
+    window.scrollTo({ top: y, behavior: "instant" })
+    return
+  }
+  const hash = window.location.hash
+  const el = hash ? document.getElementById(decodeURIComponent(hash.substring(1))) : null
+  if (el) el.scrollIntoView({ behavior: "instant" })
+  else window.scrollTo({ top: 0, behavior: "instant" })
 }
 
 let isNavigating = false
@@ -125,21 +129,45 @@ async function _navigate(url: URL, isBack: boolean = false) {
   isNavigating = true
   startLoading()
   p = p || new DOMParser()
-  const contents = await fetchCanonical(url)
-    .then((res) => {
-      const contentType = res.headers.get("content-type")
-      if (contentType?.startsWith("text/html")) {
-        return res.text()
-      } else {
-        window.location.assign(url)
-      }
-    })
-    .catch(() => {
-      window.location.assign(url)
-    })
+  // Where the page really came from: a redirect (e.g. `folder` → `folder/`, or an alias page's
+  // canonical link) changes the base its relative links resolve against, and the address bar
+  // should show it too. fetch() drops the #hash, so keep the requested one.
+  let finalUrl = url
+  // A page fetched ahead (prefetch.inline.ts) is shown at once; one still loading is awaited.
+  const prefetched = await window.quartzPrefetch?.load(url)
+  if (prefetched && prefetched.text === undefined) {
+    // not a page (e.g. a file served without an extension): let the browser open it
+    window.location.assign(url)
+    return
+  }
+  if (prefetched) {
+    finalUrl = new URL(prefetched.url)
+    finalUrl.hash = url.hash
+  }
+  const contents = prefetched
+    ? prefetched.text
+    : await fetchCanonical(url)
+        .then((res) => {
+          if (res.url) {
+            finalUrl = new URL(res.url)
+            finalUrl.hash = url.hash
+          }
+          const contentType = res.headers.get("content-type")
+          if (contentType?.startsWith("text/html")) {
+            return res.text()
+          } else {
+            window.location.assign(url)
+          }
+        })
+        .catch(() => {
+          window.location.assign(url)
+        })
 
   if (!contents) return
-  await beginPageTransition()
+
+  // Keep the position of the page being left, for Back. (On Back, the entry has
+  // already changed: what's on screen belongs to another entry.)
+  if (!isBack) saveScroll()
 
   // notify about to nav
   const event: CustomEventMap["prenav"] = new CustomEvent("prenav", { detail: {} })
@@ -150,7 +178,7 @@ async function _navigate(url: URL, isBack: boolean = false) {
   cleanupFns.clear()
 
   const html = p.parseFromString(contents, "text/html")
-  normalizeRelativeURLs(html, url)
+  normalizeRelativeURLs(html, finalUrl)
 
   let title = html.querySelector("title")?.textContent
   if (title) {
@@ -165,7 +193,18 @@ async function _navigate(url: URL, isBack: boolean = false) {
   announcer.dataset.persist = ""
   html.body.appendChild(announcer)
 
-  swapPage(html, url, isBack)
+  document.querySelector(".navigation-progress")?.remove()
+  micromorph(document.body, html.body)
+
+  // scroll into place and add history
+  if (isBack) {
+    restoreScroll()
+  } else if (url.hash) {
+    const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
+    el?.scrollIntoView()
+  } else {
+    window.scrollTo({ top: 0 })
+  }
 
   // now, patch head, re-executing scripts
   const elementsToRemove = document.head.querySelectorAll(":not([data-persist])")
@@ -176,8 +215,9 @@ async function _navigate(url: URL, isBack: boolean = false) {
   // delay setting the url until now
   // at this point everything is loaded so changing the url should resolve to the correct addresses
   if (!isBack) {
-    history.pushState({}, "", url)
+    pushEntry(finalUrl)
   }
+  renderedPath = window.location.pathname
 
   notifyNav(getFullSlug(window))
   delete announcer.dataset.persist
@@ -193,10 +233,6 @@ async function navigate(url: URL, isBack: boolean = false) {
     window.location.assign(url)
   } finally {
     stopLoading()
-    document.documentElement.classList.remove(
-      "quartz-page-leaving",
-      "quartz-page-entering",
-    )
     isNavigating = false
   }
 }
@@ -212,21 +248,52 @@ function createRouter() {
       event.preventDefault()
 
       if (isSamePage(url) && url.hash) {
+        // Save where the reader was, then add the entry, then jump: Back returns here.
+        saveScroll()
+        pushEntry(url)
         const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
         el?.scrollIntoView()
-        history.pushState({}, "", url)
         return
       }
 
       navigate(url, false)
     })
 
-    window.addEventListener("popstate", (event) => {
-      const { url } = getOpts(event) ?? {}
-      if (window.location.hash && window.location.pathname === url?.pathname) return
+    window.addEventListener("popstate", () => {
+      // Whatever is pending belongs to the entry just left: keep it for when it's shown again.
+      if (saveTimer !== undefined && shownKey !== undefined) {
+        unsavedScroll.set(shownKey, window.scrollY)
+      }
+      clearTimeout(saveTimer)
+      saveTimer = undefined
+      shownKey = entryKey()
+      // Back or Forward between headings of the page on screen: only scroll.
+      if (window.location.pathname === renderedPath) {
+        restoreScroll()
+        return
+      }
       navigate(new URL(window.location.toString()), true)
-      return
     })
+
+    // Record the position as the reader scrolls, so that Forward (and Back to an
+    // entry left without a link) also lands where the reader was.
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (isNavigating) return
+        clearTimeout(saveTimer)
+        saveTimer = setTimeout(() => {
+          if (!isNavigating) saveScroll()
+        }, 150)
+      },
+      { passive: true },
+    )
+    // A reload or a return from another site: the browser no longer restores it.
+    window.addEventListener("pagehide", () => {
+      if (!isNavigating) saveScroll()
+    })
+    shownKey = entryKey()
+    if (savedScroll() !== undefined) restoreScroll()
   }
 
   return new (class Router {

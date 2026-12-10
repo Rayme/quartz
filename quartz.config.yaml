@@ -41,6 +41,15 @@ configuration:
         tertiary: "#9db4c4"
         highlight: "rgba(123,151,170,0.10)"
         textHighlight: "#b3aa0288"
+  links:
+    markdownLinkResolution: shortest
+    openLinksInNewTab: true
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+    includeEmptyFiles: false
+    rssLimit: 50
+    rssFullHtml: true
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -76,31 +85,15 @@ plugins:
     layout:
       position: right
       priority: 30
-  - source: "@quartz-community/crawl-links"
-    enabled: true
-    options:
-      markdownLinkResolution: shortest
-      openLinksInNewTab: true
-    order: 60
   - source: "@quartz-community/description"
     enabled: true
     order: 70
-  - source: "@quartz-community/remove-draft"
-    enabled: true
   - source: "@quartz-community/unlisted-pages"
     enabled: true
     options: {}
     order: 45
   - source: "@quartz-community/alias-redirects"
     enabled: true
-  - source: "@quartz-community/content-index"
-    enabled: true
-    options:
-      enableSiteMap: true
-      enableRSS: true
-      includeEmptyFiles: false
-      rssLimit: 50
-      rssFullHtml: true
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/cname"
@@ -120,7 +113,7 @@ plugins:
       useSavedState: true
       sort:
         - folder
-        - { by: title, direction: desc }
+        - { by: date, direction: desc }
     layout:
       position: left
       priority: 50
@@ -214,8 +207,6 @@ plugins:
         - aliases
       excludedProperties: []
       hidePropertiesView: true
-      delimiters: ---
-      language: yaml
     order: 5
 layout:
   groups:
