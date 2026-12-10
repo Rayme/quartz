@@ -144,9 +144,42 @@ footer::before {
   mask-size: contain;
 }
 
-/* Callout 标题：图标、文字、折叠箭头垂直居中 */
+
+/* Callout 标题排版 */
 .callout-title {
   align-items: center;
+  color: var(--dark);
+  font-weight: 400;
+}
+
+.callout-title > .callout-title-inner,
+.callout-title > .callout-title-inner > p {
+  color: var(--dark);
+  font-weight: 400;
+}
+
+/* Callout 浅色模式统一配色 */
+:root:not([saved-theme="dark"]) .callout {
+  background-color: #f0f5fa;
+  border: 1px solid #b6c2ce;
+  border-radius: 6px;
+
+  .callout-icon,
+  .fold-callout-icon {
+    background-color: color-mix(
+      in srgb,
+      var(--color) 60%,
+      #000000 40%
+    );
+  }
+
+  &[data-callout="info"],
+  &[data-callout="note"] {
+    .callout-icon,
+    .fold-callout-icon {
+      background-color: var(--secondary);
+    }
+  }
 }
 
 /* 文章日期与阅读时间 */
