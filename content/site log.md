@@ -1,14 +1,15 @@
 ---
 created: 2025-04-01
 title: 时间线
-date: 2026-12-09
+date: 2026-12-15
 ---
 ## 最近更新
 
 ### 2026
 
+- 12-15 [[music/index|音乐]]，[[ai|主观 AI 编年史]]
 - 12-09 [[the terminal list season 2|《终极名单》第二季]]，[[now]]
-- 12-07 [[40 questions 2026|40 questions to ask yourself every year]]，[[ai|主观 AI 编年史]]
+- 12-07 [[40 questions 2026|40 questions to ask yourself every year]]
 - 12-02 [[inescapable system|白天不懂夜的黑色星期五]]
 - 11-21 [[gossip on movies|影视剧碎碎念]]
 - 11-16 [[now]]

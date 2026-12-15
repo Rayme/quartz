@@ -1,7 +1,7 @@
 ---
 title: AI
 created: 2022-12-05
-date: 2026-12-09
+date: 2026-12-15
 description: 以下是一份个人角度的主观 AI 编年史，记录了我从初识 ChatGPT（2022年12月5日）到 DeepSeek 横空出世的过程，以及期间与 AI 行业相关的种种事件。顺序观看，能看到历史的车轮正在滚滚向前。
 ---
 *2025-06-05 以下是一份个人角度的主观 AI 编年史，记录了我从初识 ChatGPT（2022年12月5日）到 DeepSeek 横空出世的过程，以及期间与 AI 行业相关的种种事件。顺序观看，能看到历史的车轮正在滚滚向前。*
@@ -13,6 +13,9 @@ description: 以下是一份个人角度的主观 AI 编年史，记录了我从
 ---
 ## 2H26
 
+- 2026-12-15 12月11日，我们距离奇点似乎越来越近了。OpenAI 这天[发布了 GPT-6.3 Astra](https://openai.com/zh-Hans-CN/index/introducing-gpt-6-3-astra/)，我第一次认真考虑把 Plus 订阅升级到 Pro 订阅。这个模型，不论从官方给出的分数，KOL 们的试用还是我自己的使用体验，都感受到难得有一个模型在智力、速度和价格之间达到平衡。
+- DeepSeek 则在12月14日冷不丁[掏出 DeepSeek V4.1 Flash 1214](https://api-docs.deepseek.com/zh-cn/news/news261214/)，又一后训练之神，重点放在了长程任务、科学计算和电脑操作。另外还加强了并行调用的能力，这对我日常把 DeepSeek Flash 当做执行模型来用的人而言非常有用。训练层面使用英伟达和华为昇腾的卡共同训练，这个意义可能更大些。最最重要的，是他的价格仍然维持在 Flash 系列的一贯价格。普惠的深度求索。
+	- 原来距离初识 ChatGPT 已经过去四年了。
 - 2026-12-09 今天 [Steph Ango](https://stephango.com/) 在 X 上发了一篇 [Interoperable Context](https://interoperable.md/)，从内容到样式全面针对 OpenAI、Notion、Microsoft 和 NVIDIA 联合发布 [Interoperable Context](https://interoperable-context.org/letter)，看得颇为爽快。加之 [Notion 近期对免费用户和付费用户的 Blocks 数量和文件容量等大幅限制](https://www.landian.news/archives/128957.html)（免费用户的存储空间高达 512MB），我好奇到底还有谁在用 Notion。
 - 2026-12-06 MiniMax 在12月3日发布了最新旗舰模型 [MiniMax M4](https://www.minimax.cn/blog/m4)，从发布后三天的用户反馈来看，这一次 M4 有助于 MiniMax 大模型一扫过去路边一条的评价，甚至在智能、价格和速度上做到了国产 SOTA，在一些环节（尤其是审美）可以跟国外一流大语言模型掰掰手腕了。我注意到 Command Code GOAT 已经上线了 M4，立马用之，结果一个任务拉起了五个子智能体，几个小时就把我月额度烧完，吓得我赶紧升级一波 Command Code Pro 订阅。接下来就是观察这个模型的真实产出。
 - 2026-11-21 快一个月未更新本页面，人工智能行业的大事件仍然非常密集。最近的是11月20日，[黎曼猜想疑似被证明](https://www.ithome.com/1/030/278.htm)，来自 Anthropic 的数学家 Levent Alpöge 与 Claude 的合作，咱也看不懂。往前一天11月19日，Anthropic 在纳斯达克敲钟上市，往前两天11月17日 OpenAI 发布 GPT-6.2 系列。这类头部大模型的更新如此密集，但是看起来似乎没有与前一代有根本性变化，后续我应该不会经常记录了。最关键的版本号变化总是更加印象深刻值得记录。
