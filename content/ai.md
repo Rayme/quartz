@@ -1,7 +1,7 @@
 ---
 title: AI
 created: 2022-12-05
-date: 2026-12-15
+date: 2026-12-21
 description: 以下是一份个人角度的主观 AI 编年史，记录了我从初识 ChatGPT（2022年12月5日）到 DeepSeek 横空出世的过程，以及期间与 AI 行业相关的种种事件。顺序观看，能看到历史的车轮正在滚滚向前。
 ---
 *2025-06-05 以下是一份个人角度的主观 AI 编年史，记录了我从初识 ChatGPT（2022年12月5日）到 DeepSeek 横空出世的过程，以及期间与 AI 行业相关的种种事件。顺序观看，能看到历史的车轮正在滚滚向前。*
@@ -13,6 +13,7 @@ description: 以下是一份个人角度的主观 AI 编年史，记录了我从
 ---
 ## 2H26
 
+- 2026-12-21 Anthropic 成立这么多年以来不干人事，这个周末终于开始受到大范围反噬了。起因是 Anthropic 的联合创始人 Sam McCandlish 在 X 发了这篇文章：[Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research)，内容主打双标、虚伪和过河拆桥，杨立昆起手一句 [Time to declaude](https://x.com/ylecun/status/2134295429923676256)，于是网友们纷纷跟进，甚至出现一份新的协议：[MITNC-1.0](https://github.com/the-shop/mitnc)，意为 MIT + NO CLAUDE license。C 端用户带来的影响有限，但我看到这样的场景很高兴，对此我希望可以继续加大力度。为表态度，我更新了网站的 robots.txt 文件。
 - 2026-12-15 12月11日，我们距离奇点似乎越来越近了。OpenAI 这天[发布了 GPT-6.3 Astra](https://openai.com/zh-Hans-CN/index/introducing-gpt-6-3-astra/)，我第一次认真考虑把 Plus 订阅升级到 Pro 订阅。这个模型，不论从官方给出的分数，KOL 们的试用还是我自己的使用体验，都感受到难得有一个模型在智力、速度和价格之间达到平衡。
 - DeepSeek 则在12月14日冷不丁[掏出 DeepSeek V4.1 Flash 1214](https://api-docs.deepseek.com/zh-cn/news/news261214/)，又一后训练之神，重点放在了长程任务、科学计算和电脑操作。另外还加强了并行调用的能力，这对我日常把 DeepSeek Flash 当做执行模型来用的人而言非常有用。训练层面使用英伟达和华为昇腾的卡共同训练，这个意义可能更大些。最最重要的，是他的价格仍然维持在 Flash 系列的一贯价格。普惠的深度求索。
 	- 原来距离初识 ChatGPT 已经过去四年了。
