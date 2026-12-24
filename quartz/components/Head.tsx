@@ -71,6 +71,8 @@ return (
       }}
     />
         <meta charSet="utf-8" />
+        <meta name="amber-verification" content="amber-verify-zm-d35f11" />
+        <link rel="me" href="https://amber.pub/u/zm" />
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
         {coreScript && coreScript.contentType === "external" && (
           <link rel="preload" href={coreScript.src} as="script" />
